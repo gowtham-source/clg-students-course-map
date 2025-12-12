@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Data Science Course Knowledge Graph</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 AI & Data Science Course Curriculum</h1>
+            <p class="subtitle">Prathyusha Engineering College - Interactive Knowledge Graph</p>
+        </header>
+        
+        <div class="legend-container">
+            <h3>Subject Areas</h3>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #6366f1;"></span>
+                    <span>Mathematics</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ec4899;"></span>
+                    <span>AI & ML</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #10b981;"></span>
+                    <span>Data Science</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #f59e0b;"></span>
+                    <span>Programming</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #3b82f6;"></span>
+                    <span>Systems</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #8b5cf6;"></span>
+                    <span>Analytics</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #14b8a6;"></span>
+                    <span>Electives</span>
+                </div>
+            </div>
+            <div class="semester-filter">
+                <h3>Filter by Semester</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-semester="all">All</button>
+                    <button class="filter-btn" data-semester="3">Sem III</button>
+                    <button class="filter-btn" data-semester="4">Sem IV</button>
+                    <button class="filter-btn" data-semester="5">Sem V</button>
+                    <button class="filter-btn" data-semester="6">Sem VI</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <svg id="knowledge-graph"></svg>
+        </div>
+
+        <div class="tooltip" id="tooltip"></div>
+
+        <div class="info-panel" id="info-panel">
+            <button class="close-btn" id="close-panel">&times;</button>
+            <div class="panel-content">
+                <h2 id="panel-title">Select a course</h2>
+                <div class="panel-meta" id="panel-meta"></div>
+                <div class="panel-section">
+                    <h3>📚 Learning Outcomes</h3>
+                    <p id="panel-outcomes"></p>
+                </div>
+                <div class="panel-section">
+                    <h3>🔗 Skills Transfer</h3>
+                    <div id="panel-skills"></div>
+                </div>
+                <div class="panel-section">
+                    <h3>➡️ Leads To</h3>
+                    <div id="panel-leads-to"></div>
+                </div>
+                <div class="panel-section">
+                    <h3>⬅️ Prerequisites</h3>
+                    <div id="panel-prereqs"></div>
+                </div>
+                <div class="panel-section projects-section">
+                    <h3>🛠️ Projects You Can Build</h3>
+                    <div id="panel-projects"></div>
+                </div>
+                <div class="panel-section future-section">
+                    <h3>🚀 Future Project Ideas</h3>
+                    <div id="panel-future-projects"></div>
+                </div>
+                <div class="panel-section industries-section">
+                    <h3>🏢 Industries You Can Work In</h3>
+                    <div id="panel-industries"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>💡 <strong>Click</strong> on a course node to explore its connections. <strong>Hover</strong> to see skill transfers. Use filters to focus on specific semesters.</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="graph.js"></script>
+</body>
+</html>
